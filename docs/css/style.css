@@ -1,0 +1,1091 @@
+/* =========================
+   ПЕРЕМЕННЫЕ
+========================= */
+
+:root {
+    --color-primary: #9AAF6A;
+    --color-accent: #f3bfcc;
+    --color-text: #1a1a1a;
+    --color-bg: #ffffff;
+    --color-border: #BCCD9D;
+    --color-indicator: #9AAF6A;
+
+    --font-main: 'Inter', sans-serif;
+    --font-title: 'Cormorant', serif;
+
+    --spacing-sm: 16px;
+    --spacing-md: 30px;
+    --spacing-lg: 40px;
+}
+
+
+/* =========================
+   СБРОС СТИЛЕЙ
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 70px;
+    -webkit-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+}
+
+body {
+    position: relative;
+    isolation: isolate;
+
+    background-color: var(--color-bg);
+    font-family: var(--font-main);
+    min-height: 100vh;
+    line-height: 1.5;
+    color: var(--color-text);
+    -webkit-font-smoothing: antialiased;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+    display: block;
+    max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+    font: inherit;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul,
+ol {
+    list-style: none;
+}
+
+/* =========================
+   ШРИФТЫ
+========================= */
+
+@font-face {
+  font-family: 'Cormorant';
+  src: url('../fonts/Cormorant-VariableFont_wght.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Cormorant';
+  src: url('../fonts/Cormorant-Italic-VariableFont_wght.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src: url('../fonts/Inter-VariableFont_opsz,wght.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+/* =========================
+   ХЕДЕР
+========================= */
+
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+
+    background-color: var(--color-primary);
+
+    padding: var(--spacing-sm) var(--spacing-lg);
+
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+
+    z-index: 100;
+}
+
+.header__nav {
+    display: flex;
+    gap: 60px;
+}
+
+.header__link {
+    color: var(--color-text);
+    transition: opacity 0.2s ease;
+}
+
+.header__link:hover {
+    opacity: 0.7;
+}
+
+
+/* =========================
+   ГЛАВНЫЙ БЛОК
+========================= */
+
+.main {
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+
+    min-height: 100vh;
+    margin-top: 0;
+    padding: var(--spacing-lg);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    scroll-margin-top: 70px;
+}
+
+.main__content {
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    max-width: 1400px;
+    height: 650px;
+}
+
+
+/* =========================
+   ЗАГОЛОВОК
+========================= */
+
+.main__title {
+    position: absolute;
+    top: 5px;
+    left: 0;
+
+    font-family: var(--font-title);
+    font-weight: 600;
+    font-style: italic;
+    font-size: 80px;
+
+    color: var(--color-text);
+    line-height: 1.1;
+
+    width: 45%;
+    max-width: 550px;
+}
+
+
+/* =========================
+   ТЕКСТ
+========================= */
+
+.main__text {
+    position: absolute;
+    top: 400px;
+    right: 0;
+
+    width: 45%;
+    max-width: 550px;
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.main__text p {
+    font-family: var(--font-main);
+    font-weight: 400;
+    font-size: 18px;
+
+    color: var(--color-text);
+    line-height: 1.6;
+
+    text-align: left;
+}
+
+
+/* =========================
+   РАЗМЫТЫЕ ПЯТНА
+========================= */
+
+.background-blobs {
+    position: absolute;
+    inset: 0;
+
+    pointer-events: none;
+    z-index: 0;
+}
+
+.blob {
+    position: absolute;
+    border-radius: 50%;
+
+    background-color: #FFA5BD;
+
+    filter: blur(70px);
+    opacity: 0.5;
+}
+
+.blob--1 {
+    width: clamp(180px, 29.2vw, 420px);
+    height: clamp(180px, 29.2vw, 420px);
+    top: 10%;
+    right: 8%;
+}
+
+.blob--2 {
+    width: clamp(130px, 20.8vw, 300px);
+    height: clamp(130px, 20.8vw, 300px);
+    top: 35%;
+    left: 90px;
+}
+
+.blob--3 {
+    width: clamp(110px, 18.1vw, 260px);
+    height: clamp(110px, 18.1vw, 260px);
+    top: 60%;
+    right: 25%;
+}
+
+.blob--4 {
+    width: clamp(90px, 13.9vw, 200px);
+    height: clamp(90px, 13.9vw, 200px);
+    top: 12%;
+    left: 30%;
+}
+
+.blob--5 {
+    width: clamp(145px, 23.6vw, 340px);
+    height: clamp(145px, 23.6vw, 340px);
+    top: 70%;
+    right: -70px;
+}
+
+.blob--6 {
+    width: clamp(130px, 20.8vw, 300px);
+    height: clamp(130px, 20.8vw, 300px);
+    top: 10%;
+    left: 20px;
+}
+
+.blob--7 {
+    width: clamp(210px, 34.7vw, 500px);
+    height: clamp(210px, 34.7vw, 500px);
+    top: 25%;
+    right: 20px;
+}
+
+.blob--8 {
+    width: clamp(95px, 15.3vw, 220px);
+    height: clamp(95px, 15.3vw, 220px);
+    top: 40%;
+    left: 15%;
+}
+
+.blob--9 {
+    width: clamp(170px, 27.8vw, 400px);
+    height: clamp(170px, 27.8vw, 400px);
+    top: 55%;
+    right: 10%;
+}
+
+.blob--10 {
+    width: clamp(120px, 19.4vw, 280px);
+    height: clamp(120px, 19.4vw, 280px);
+    top: 70%;
+    left: -80px;
+}
+
+.blob--11 {
+    width: clamp(230px, 38.2vw, 550px);
+    height: clamp(230px, 38.2vw, 550px);
+    top: 65%;
+    right: -180px;
+}
+
+.blob--12 {
+    width: clamp(85px, 13.9vw, 200px);
+    height: clamp(85px, 13.9vw, 200px);
+    top: 72%;
+    left: 35%;
+}
+
+.blob--13 {
+    width: clamp(150px, 24.3vw, 350px);
+    height: clamp(150px, 24.3vw, 350px);
+    top: 80%;
+    left: -120px;
+}
+
+.blob--14 {
+    width: clamp(190px, 31.25vw, 450px);
+    height: clamp(190px, 31.25vw, 450px);
+    top: 50%;
+    left: 5%;
+}
+
+.blob--15 {
+    width: clamp(105px, 17.4vw, 250px);
+    height: clamp(105px, 17.4vw, 250px);
+    top: 40%;
+    left: 60%;
+}
+
+/* =========================
+   МОИ РАБОТЫ
+========================= */
+
+.works {
+    position: relative;
+    z-index: 1;
+    padding: var(--spacing-lg);
+
+    scroll-margin-top: 70px;
+}
+
+.works__title {
+    font-family: var(--font-main);
+    font-weight: 400;
+    font-style: normal;
+    font-size: 32px;
+
+    color: var(--color-text);
+
+    margin-bottom: var(--spacing-lg);
+    text-align: left;
+}
+
+
+/* =========================
+   ПЕРЕКЛЮЧАТЕЛИ
+========================= */
+
+.works__carousel {
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    cursor: grab;
+    user-select: none;
+    -webkit-overflow-scrolling: touch;
+
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+
+    width: 100%;
+
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+}
+
+.works__carousel:active {
+    cursor: grabbing;
+}
+
+.works__carousel::-webkit-scrollbar {
+    display: none;
+}
+
+.works__track {
+    display: flex;
+    gap: 20px;
+
+    width: max-content;
+    padding: 10px;
+}
+
+
+/* =========================
+   КВАДРАТНЫЕ РАБОТЫ
+========================= */
+
+.works__item {
+    flex: 0 0 calc((100% - 40px) / 3);
+    width: auto;
+    aspect-ratio: 1 / 1;
+    height: auto;
+
+    border: 12px solid var(--color-border);
+    border-radius: 30px;
+    overflow: hidden;
+    background-color: var(--color-bg);
+
+    scroll-snap-align: start;
+}
+
+#carousel .works__track {
+    width: 100%;
+    min-width: 100%;
+}
+
+.works__item img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    pointer-events: none;
+}
+
+
+/* =========================
+   ПЕРЕКЛЮЧАТЕЛИ 1
+========================= */
+
+.works__indicators {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+
+    margin-top: 30px;
+}
+
+.works__indicator {
+    height: 16px;
+    width: 60px;
+
+    background-color: var(--color-border);
+    border-radius: 10px;
+
+    transition: all 0.3s ease;
+}
+
+.works__indicator--active {
+    width: 180px;
+    background-color: var(--color-indicator);
+}
+
+
+/* =========================
+   БАБОЧКИ
+========================= */
+
+.works__bottom {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin: 60px auto 0;
+    width: 100%;
+    padding: 0;
+    flex-wrap: nowrap;
+}
+
+.works__bottom-img {
+    flex: 1 1 auto;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    border-radius: 0;
+    cursor: pointer;
+    transform: scale(1.3);
+}
+
+.lightbox__frame--no-border {
+    border: none !important;
+    border-radius: 0 !important;
+    overflow: visible;
+    background: transparent;
+}
+
+.lightbox__frame--no-border img {
+    border: none !important;
+    border-radius: 0 !important;
+}
+
+
+/* =========================
+    ПРЯМОУГОЛЬНЫЕ РАБОТЫ 
+========================= */
+
+.works__item-rect {
+    flex: 0 0 calc((100% - 20px) / 2);
+    min-width: 0;
+    box-sizing: border-box;
+
+    aspect-ratio: 690 / 197;
+    height: auto;
+
+    border: 12px solid var(--color-border);
+    border-radius: clamp(25px, 4vw, 50px);
+    overflow: hidden;
+    background-color: var(--color-bg);
+
+    margin-top: 0px;
+    scroll-snap-align: start;
+}
+
+.works__item-rect img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+    border-radius: 30px;
+}
+
+#carousel2 .works__track {
+    width: 100%;
+    min-width: 100%;
+}
+
+@media (max-width: 1000px) {
+    #carousel2 .works__item-rect {
+        flex-basis: 100%;
+    }
+}
+
+
+/* =========================
+   ЦВЕТЫ ПЕРЕД ФУТЕРОМ
+========================= */
+
+.works__final-img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    margin-top: 60px;
+}
+
+/* =========================
+   ФУТЕР
+========================= */
+
+.footer {
+    position: relative;
+    z-index: 1;
+    background-color: var(--color-primary);
+    padding: var(--spacing-lg) 0;
+    scroll-margin-top: 70px;
+}
+
+.footer__content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+        "title title"
+        "col1 col2"
+        "col3 col3";
+
+    align-items: start;
+    column-gap: clamp(15px, 4vw, 40px);
+    row-gap: 25px;
+
+    width: 100%;
+    padding: 0 40px;
+    box-sizing: border-box;
+}
+
+.footer__title {
+    grid-area: title;
+    font-family: var(--font-main);
+    font-weight: 400;
+    font-size: 32px;
+    color: var(--color-text);
+    margin: 0;
+}
+
+.footer__col:nth-of-type(1) {
+    grid-area: col1;
+}
+
+.footer__col:nth-of-type(2) {
+    grid-area: col2;
+}
+
+.footer__col:nth-of-type(3) {
+    grid-area: col3;
+}
+
+.footer__col {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.footer__col p {
+    font-family: var(--font-main);
+    font-weight: 400;
+    font-size: 16px;
+    color: var(--color-text);
+    margin-bottom: 8px;
+}
+
+.footer__col a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.footer__col a:hover {
+    text-decoration: underline;
+}
+
+/* =========================
+   ЦВЕТЫ НА ГЛАВНОМ ЭКРАНЕ
+========================= */
+
+.main__flowers {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    transform-origin: top left;
+}
+
+.flower {
+    position: absolute;
+    height: auto;
+    pointer-events: none;
+}
+
+.flower {
+    transform-origin: center center;
+    animation: flower-sway 9s ease-in-out infinite alternate;
+}
+
+
+
+/* Исходные размеры и позиции цветов */
+.flower--5  { width: 70px;  top: 715px; left: 20px; }
+.flower--4  { width: 100px; top: 600px; left: 30px; }
+.flower--2  { width: 200px; top: 400px; left: 60px; }
+.flower--6  { width: 130px; top: 620px; left: 150px; }
+.flower--3  { width: 270px; top: 500px; left: 300px; }
+.flower--8  { width: 120px; top: 370px; left: 330px; }
+.flower--7 {
+    width: 350px;
+    height: auto;
+    top: 250px;
+    left: 520px;
+    right: auto;
+}
+
+.flower--9  { width: 100px; top: 100px; right: 250px; }
+.flower--1  { width: 250px; top: 130px; right: 370px; }
+.flower--10 { width: 150px; top: 100px; right: 50px; }
+.flower--11 { width: 50px;  top: 80px; right: 20px; }
+.flower--12 { width: 170px; top: 250px; right: 150px; }
+
+
+.flower--1 { animation-delay: 0s; }
+.flower--2 { animation-delay: -2s; }
+.flower--3 { animation-delay: -1s; }
+.flower--4 { animation-delay: -3s; }
+.flower--5 { animation-delay: -1.5s; }
+.flower--6 { animation-delay: -4s; }
+.flower--7 { animation-delay: -2.5s; }
+.flower--8 { animation-delay: -0.5s; }
+.flower--9 { animation-delay: -3.5s; }
+.flower--10 { animation-delay: -1.2s; }
+.flower--11 { animation-delay: -4.5s; }
+.flower--12 { animation-delay: -2.8s; }
+.flower--13 { animation-delay: -0.8s; }
+
+@keyframes flower-sway {
+    0% {
+        transform: rotate(-3deg) translate(0, 0);
+    }
+
+    50% {
+        transform: rotate(2deg) translate(5px, -5px);
+    }
+
+    100% {
+        transform: rotate(3deg) translate(-3px, 4px);
+    }
+}
+
+html,
+body {
+    overflow-x: hidden;
+    max-width: 100%;
+}
+
+
+/* =========================
+   УВЕЛИЧЕНИЕ РАБОТ
+========================= */
+
+.lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0.9);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.lightbox.active {
+    display: flex;
+}
+
+.lightbox__frame {
+    overflow: hidden;
+    border: 17px solid var(--color-border);
+    border-radius: 50px;
+    box-sizing: border-box;
+    flex: none;
+}
+
+.lightbox__frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+}
+
+.lightbox__close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 45px;
+    cursor: pointer;
+}
+
+/* =========================
+   ПЛАНШЕТЫ
+========================= */
+
+@media (max-width: 1024px) {
+
+    /* Главный блок */
+
+    .main {
+        min-height: auto;
+        padding: 120px 40px 80px;
+        background-size: contain;
+        background-position: center;
+    }
+
+    .main__content {
+        width: 100%;
+        max-width: 800px;
+        height: 650px;
+        margin: 0 auto;
+    }
+
+    
+    /* Заголовок */
+
+    .main__title {
+        top: 0;
+        left: 0;
+
+        width: 50%;
+        max-width: 500px;
+
+        font-size: 64px;
+        line-height: 1.1;
+    }
+
+    /* Текст */
+
+    .main__text {
+        top: 300px;
+        left: 0;
+
+        width: 50%;
+        max-width: 500px;
+    }
+
+    .main__text p {
+        font-size: 17px;
+        line-height: 1.6;
+    }
+
+    /* Футер */
+
+    .footer__content {
+        gap: 50px;
+    }
+}
+
+
+/* =========================
+   ТЕЛЕФОНЫ
+========================= */
+
+@media (max-width: 768px) {
+
+    /* Хедер */
+
+    .header {
+        padding: 14px 12px;
+        justify-content: center;
+    }
+
+    .header__nav {
+        width: 100%;
+        justify-content: center;
+        gap: 24px;
+    }
+
+    .header__link {
+        font-size: 13px;
+    }
+
+
+    /* Главный блок */
+
+    .main {
+        min-height: auto;
+
+        padding: 110px 25px 60px;
+
+        background-size: contain;
+        background-position: center top;
+    }
+
+    .main__content {
+        height: auto;
+        max-width: 100%;
+
+        display: flex;
+        flex-direction: column;
+    }
+
+    .flower--1,
+    .flower--2,
+    .flower--3,
+    .flower--4,
+    .flower--5,
+    .flower--6, 
+    .flower--7,
+    .flower--8,
+    .flower--12{
+        display: none;
+    }
+    
+    /* Заголовок */
+
+    .main__title {
+        position: relative;
+        top: -20px;
+        left: auto;
+
+        width: 300px;
+        max-width: normal;
+
+        font-size: 52px;
+        line-height: 1.1;
+
+        margin-bottom: 35px;
+    }
+
+
+    /* Текст */
+
+    .main__text {
+        position: relative;
+        top: auto;
+        left: auto;
+
+        width: 100%;
+        max-width: 100%;
+
+        margin: 0;
+        gap: 20px;
+    }
+
+    .main__text p {
+        font-size: 16px;
+        line-height: 1.6;
+    }
+
+
+    /* МОИ РАБОТЫ */
+
+    .works {
+        padding: 30px 20px;
+    }
+
+    .works__title {
+        font-size: 28px;
+        margin-bottom: 20px;
+    }
+
+    .works__item {
+        flex-basis: calc((100% - 20px) / 2);
+    }
+
+
+    .works__bottom {
+        position: relative;
+        margin-bottom: clamp(60px, 15vw, 120px);
+    }
+
+    #carousel2 {
+        position: relative;
+        margin-top: 0;
+    }
+
+
+    /* Индикаторы */
+
+    .works__indicators {
+        margin-top: 20px;
+        gap: 10px;
+    }
+
+    .works__indicator {
+        width: 40px;
+        height: 12px;
+    }
+
+    .works__indicator--active {
+        width: 100px;
+    }
+
+
+    /* Цветы перед футером */
+
+    .works__final-img {
+        margin-top: 30px;
+    }
+
+
+    /* Футер */
+
+    .footer {
+        padding: 30px 25px;
+    }
+
+    .footer__content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas:
+            "title title"
+            "col1 col2"
+            "col3 col3";
+        align-items: start;
+        gap: 20px 15px;
+        padding: 0;
+    }
+
+    .footer__title {
+        grid-area: title;
+        font-size: 28px;
+        margin: 0;
+    }
+
+    .footer__col:nth-of-type(1) {
+        grid-area: col1;
+    }
+
+    .footer__col:nth-of-type(2) {
+        grid-area: col2;
+    }
+
+    .footer__col:nth-of-type(3) {
+        grid-area: col3;
+    }
+
+    .footer__col {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    .footer__col p {
+        font-size: 15px;
+    }
+}
+
+@media (min-width: 1201px) and (max-width: 1500px) {
+    .flower--7
+{
+        display: none;
+    }
+        .main__text {
+        right: 0;
+        left: auto;
+        width: 55%;
+    }
+}
+
+@media (min-width: 1001px) and (max-width: 1200px) {
+    .flower--1,
+    .flower--3,
+    .flower--7
+{
+        display: none;
+    }
+        .main__text {
+        right: 0;
+        left: auto;
+        width: 55%;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1000px) {
+    .flower--1,
+    .flower--3,
+    .flower--7,
+    .flower--8 {
+        display: none;
+    }
+    .main__text {
+        right: 0;
+        left: auto;
+        width: 55%;
+    }
+}
+
+@media (min-width: 668px) and (max-width: 768px) {
+    .flower--4,
+    .flower--5,
+    .flower--6{
+        display: none;
+    }
+}
+
+@media (max-width: 667px) {
+    .flower--9{
+        display: none;
+    }
+}
+
+@media (max-width: 500px) {
+    .flower--10{
+        display: none;
+    }
+}
+
+@media (max-width: 380px) {
+    .flower--11{
+        display: none;
+    }
+}
+
+
+@media (min-width: 769px) {
+    .works__bottom {
+        padding: 7.5vw 0;
+        padding-bottom: clamp(70px, 8vw, 130px);
+    }
+}
