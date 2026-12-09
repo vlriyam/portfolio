@@ -1,0 +1,19 @@
+{
+  "name": "portfolio-auditor",
+  "version": "1.0.0",
+  "description": "Node.js инструмент для анализа портфолио: SEO, доступность, производительность и безопасность",
+  "main": "audit.js",
+  "scripts": {
+    "audit": "node audit.js .",
+    "audit:url": "node audit.js https://vlriyam.github.io/portfolio/"
+  },
+  "keywords": [
+    "nodejs",
+    "seo",
+    "accessibility",
+    "website-audit"
+  ],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}
