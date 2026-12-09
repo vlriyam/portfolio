@@ -258,15 +258,15 @@
             <h2 class="footer__title">КОНТАКТЫ</h2>
 
             <div class="footer__col">
-                <p><a href="https://t.me/vlriyam" target="_blank">tg: vlriyam</a></p>
+                <p><a href="https://t.me/vlriyam" target="_blank" rel="noopener noreferrer">tg: vlriyam</a></p>
                 <p><a href="mailto:mikhaylova.lera.2006@bk.ru">email: mikhaylova.lera.2006@bk.ru</a></p>
                 <p><a href="tel:+79999999999">+7 999 999 99 99</a></p>
             </div>
 
             <div class="footer__col">
-                <p><a href="https://ru.pinterest.com/vlriyam_/" target="_blank">pin: vlriyam</a></p>
-                <p><a href="https://www.instagram.com/vlriyam/" target="_blank">inst: vlriyam</a></p>
-                <p><a href="https://vk.com/" target="_blank">vk: Лера Михайлова</a></p>
+                <p><a href="https://ru.pinterest.com/vlriyam_/" target="_blank" rel="noopener noreferrer">pin: vlriyam</a></p>
+                <p><a href="https://www.instagram.com/vlriyam/" target="_blank" rel="noopener noreferrer">inst: vlriyam</a></p>
+                <p><a href="https://vk.com/" target="_blank" rel="noopener noreferrer">vk: Лера Михайлова</a></p>
             </div>
 
             <div class="footer__col">
@@ -277,11 +277,13 @@
 
     </footer>
 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.14.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.14.2/ScrollTrigger.min.js"></script>
     <script src="js/script.js"></script>
 
     <!-- ОКНО ПРОСМОТРА РАБОТ -->
     <div class="lightbox" id="lightbox">
-        <button class="lightbox__close" id="lightboxClose">&times;</button>
+        <button class="lightbox__close" id="lightboxClose" aria-label="Закрыть">&times;</button>
         <div class="lightbox__frame" id="lightboxFrame">
             <img src="" alt="Увеличенная работа" id="lightboxImage">
         </div>
