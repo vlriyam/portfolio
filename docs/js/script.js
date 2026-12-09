@@ -1,3 +1,4 @@
+gsap.registerPlugin(ScrollTrigger);
 
 document.addEventListener("DOMContentLoaded", function () {
 
@@ -154,3 +155,87 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 });
+
+
+// Анимация заголовка «Обо мне»
+gsap.from(".main__title", {
+    scrollTrigger: {
+        trigger: ".main__title",
+        start: "top 85%",
+        toggleActions: "play none none none"
+    },
+    opacity: 0,
+    y: 40,
+    duration: 1.2,
+    ease: "power2.out"
+});
+
+// Анимация текста «Обо мне»
+gsap.from(".main__text", {
+    scrollTrigger: {
+        trigger: ".main__text",
+        start: "top 85%",
+        toggleActions: "play none none none"
+    },
+    opacity: 0,
+    y: 40,
+    duration: 1.2,
+    delay: 0.2,
+    ease: "power2.out"
+});
+
+// Анимация заголовка «Мои работы»
+gsap.from(".works__title", {
+    scrollTrigger: {
+        trigger: ".works__title",
+        start: "top 85%",
+        toggleActions: "play none none none"
+    },
+    opacity: 0,
+    y: 40,
+    duration: 1.2,
+    ease: "power2.out"
+});
+
+// Анимация карточек первой карусели
+gsap.from("#carousel .works__item", {
+    scrollTrigger: {
+        trigger: "#carousel",
+        start: "top 85%",
+        toggleActions: "play none none none"
+    },
+    opacity: 0,
+    y: 35,
+    duration: 0.8,
+    stagger: 0.2,
+    ease: "power2.out"
+});
+
+// Анимация работ с бабочками
+gsap.from(".works__bottom-img", {
+    scrollTrigger: {
+        trigger: ".works__bottom",
+        start: "top 85%",
+        toggleActions: "play none none none"
+    },
+    opacity: 0,
+    y: 40,
+    duration: 1,
+    stagger: 0.3,
+    ease: "power2.out"
+});
+
+// Анимация карточек второй карусели
+gsap.from("#carousel2 .works__item-rect", {
+    scrollTrigger: {
+        trigger: "#carousel2",
+        start: "top 85%",
+        toggleActions: "play none none none"
+    },
+    opacity: 0,
+    y: 40,
+    duration: 0.8,
+    stagger: 0.2,
+    ease: "power2.out"
+});
+
