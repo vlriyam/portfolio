@@ -743,8 +743,8 @@ body {
 
 .lightbox__frame {
     overflow: hidden;
-    border: 17px solid var(--color-border);
-    border-radius: 50px;
+    border: 12px solid var(--color-border);
+    border-radius: clamp(30px, 3vw, 50px);
     box-sizing: border-box;
     flex: none;
 }
@@ -754,6 +754,7 @@ body {
     width: 100%;
     height: 100%;
     object-fit: fill;
+    border-radius: 15;
 }
 
 .lightbox__close {
@@ -936,7 +937,7 @@ body {
 
     .works__bottom {
         position: relative;
-        margin-bottom: clamp(60px, 15vw, 120px);
+        margin-bottom: clamp(30px, 15vw, 120px);
     }
 
     #carousel2 {
@@ -1086,6 +1087,6 @@ body {
 @media (min-width: 769px) {
     .works__bottom {
         padding: 7.5vw 0;
-        padding-bottom: clamp(70px, 8vw, 130px);
+        padding-bottom: clamp(65px, 8vw, 130px);
     }
 }
