@@ -249,7 +249,29 @@
             class="works__final-img"
             loading="lazy"
         >
+        
+
+        <!-- ОКНО ПРОСМОТРА РАБОТ -->
+        <div class="lightbox" id="lightbox">
+            <button
+                class="lightbox__close"
+                id="lightboxClose"
+                aria-label="Закрыть"
+            >&times;</button>
+
+            <div
+                class="lightbox__frame"
+                id="lightboxFrame"
+                role="region"
+                aria-label="Просмотр увеличенной работы"
+            >
+                <img src="" alt="Увеличенная работа" id="lightboxImage">
+            </div>
+        </div>
+
     </main>
+
+
     <!-- ФУТЕР -->
     <footer class="footer" id="contacts">
 
@@ -277,17 +299,9 @@
 
     </footer>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.14.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.14.2/ScrollTrigger.min.js"></script>
+    <script src="js/vendor/gsap.min.js"></script>
+    <script src="js/vendor/ScrollTrigger.min.js"></script>
     <script src="js/script.js"></script>
-
-    <!-- ОКНО ПРОСМОТРА РАБОТ -->
-    <div class="lightbox" id="lightbox">
-        <button class="lightbox__close" id="lightboxClose" aria-label="Закрыть">&times;</button>
-        <div class="lightbox__frame" id="lightboxFrame">
-            <img src="" alt="Увеличенная работа" id="lightboxImage">
-        </div>
-    </div>
     
 </body>
 </html>
