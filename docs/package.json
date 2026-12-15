@@ -1,3 +1,4 @@
+
 {
   "name": "portfolio-auditor",
   "version": "1.0.0",
@@ -15,5 +16,15 @@
   ],
   "author": "",
   "license": "ISC",
-  "type": "commonjs"
+  "type": "commonjs",
+  "dependencies": {
+    "apca-w3": "^0.1.9",
+    "axe-core": "^4.14.1",
+    "color": "^4.2.3",
+    "color-contrast-checker": "^2.1.0",
+    "jsdom": "^31.3.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.3"
+  }
 }
